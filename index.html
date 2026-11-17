@@ -1624,7 +1624,14 @@
         return saveTask;
     }
 
-    let AUG_PASSWORD = localStorage.getItem('gigi_planner_password') || "aug123";
+    // 本次版本首次開啟時，將舊版管理密碼統一重設為 0000。
+    // 之後透過「修改密碼」設定的新密碼不會再被重設。
+    const PASSWORD_MIGRATION_KEY = 'gigi_planner_password_0000_migrated';
+    if (localStorage.getItem(PASSWORD_MIGRATION_KEY) !== '1') {
+        localStorage.setItem('gigi_planner_password', '0000');
+        localStorage.setItem(PASSWORD_MIGRATION_KEY, '1');
+    }
+    let AUG_PASSWORD = localStorage.getItem('gigi_planner_password') || '0000';
     let isAugLoggedIn = false;
     let pendingAction = null;
     let tempOldValue = "";
